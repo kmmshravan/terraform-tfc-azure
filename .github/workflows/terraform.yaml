@@ -1,0 +1,21 @@
+name: Terraform CICD
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+env:
+  REGION: "canadacentral"
+
+jobs:
+  terraform_plan:
+    name:
+    runs-on:
+    if: github.event_name == 'pull_request'
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
