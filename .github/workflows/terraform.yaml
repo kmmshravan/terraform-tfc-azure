@@ -19,3 +19,16 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
+      - name: setup Terraform
+        uses: hashicorp/setup-terraform@v3
+      - name: Terraformm Init
+        run: terraform init
+      
+      - name: Terraform Plan
+        run: terraform plan -out=tfplan
+
+      - name: Save the plan
+        uses: actions/upload-artifact@v4
+        with: 
+          name: tfplan
+          path: tfplan
